@@ -4,7 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>歌詞クイズ</title>
-  <link rel="icon" href="/static/images/app/192.png"><link rel="apple-touch-icon" href="/static/images/app/apple.png">
+  <meta name="description" content="アーティスト名を入れると、歌詞の一部から曲名を当てるクイズ。">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="歌詞クイズ"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://lyrics-quiz-rlff.onrender.com/">
+  <meta property="og:title" content="歌詞クイズ"><meta property="og:description" content="アーティスト名を入れると、歌詞の一部から曲名を当てるクイズ。">
+  <meta property="og:image" content="https://lyrics-quiz-rlff.onrender.com/static/images/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/static/images/app/192.png"><link rel="apple-touch-icon" href="/static/images/app/apple.png"><link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
@@ -90,5 +94,13 @@
   </main>
 
   <script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+/* スマホでは、最初に画面を押したときに全画面にする(LINE などのアプリの中では使わない) */
+if (!/\bLine\/|FBAN|FBAV|Instagram|Twitter|; wv\)/i.test(navigator.userAgent) && document.documentElement.requestFullscreen && matchMedia('(pointer:coarse)').matches) {
+  let first = true;
+  addEventListener('click', () => { if (!first || document.fullscreenElement || matchMedia('(display-mode:fullscreen)').matches) return; first = false; document.documentElement.requestFullscreen({ navigationUI:'hide' }).catch(() => {}); }, true);
+}
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('/sw.js', { updateViaCache:'none' }).catch(e => console.warn('ダウンロードの準備ができませんでした', e));
+</script>
 </body>
 </html>

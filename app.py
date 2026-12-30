@@ -7,7 +7,7 @@ import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 from ytmusicapi import YTMusic
 
 import deezer
@@ -572,6 +572,19 @@ def build_questions(
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+# ホーム画面に追加(ダウンロード)するための2つ。sw.js はサイト全体を受け持つので、/static/ ではなく / から配る
+@app.route("/manifest.webmanifest")
+def web_manifest():
+    return send_from_directory(app.static_folder, "manifest.webmanifest", mimetype="application/manifest+json")
+
+
+@app.route("/sw.js")
+def service_worker():
+    response = send_from_directory(app.static_folder, "sw.js", mimetype="text/javascript")
+    response.headers["Cache-Control"] = "no-cache"
+    return response
 
 
 _SUGGESTION_NAME_CACHE: dict[str, str | None] = {}

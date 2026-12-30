@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "歌詞クイズ",
+  "short_name": "歌詞クイズ",
+  "description": "アーティスト名を入れると、歌詞の一部から曲名を当てるクイズを出す。",
+  "lang": "ja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "categories": [
+    "games",
+    "music"
+  ],
+  "icons": [
+    {
+      "src": "/static/images/app/192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/images/app/512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/images/app/round.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
